@@ -1,0 +1,64 @@
+{
+  "name": "tynk-desktop-win",
+  "version": "2.5.0",
+  "private": true,
+  "description": "Tynk Multi-Agent Collaboration Workspace — Windows Desktop Client",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack:win-zip": "electron-builder --win zip --x64",
+    "pack:win-nsis": "electron-builder --win nsis zip --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "resedit": "^1.7.2"
+  },
+  "build": {
+    "appId": "com.tynk.desktop",
+    "productName": "Tynk",
+    "copyright": "Copyright © 2026 Tynk",
+    "directories": {
+      "buildResources": "build",
+      "output": "../release/win"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "muse-login-bar.html",
+      "muse-login-preload.cjs",
+      "splash.html",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "hub-stage",
+        "to": "hub",
+        "filter": ["**/*"]
+      }
+    ],
+    "afterPack": "./after-pack.cjs",
+    "win": {
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tynk",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  }
+}

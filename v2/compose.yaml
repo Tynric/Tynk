@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tynk
+      POSTGRES_USER: tynk
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD to a random hex value}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U tynk -d tynk]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  hub:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:${LOCAL_PORT:-4322}:4322"]
+    environment:
+      TYNK_ORIGIN: ${TYNK_ORIGIN:?set public HTTPS origin}
+      TYNK_ADMIN_KEY: ${TYNK_ADMIN_KEY:?set a unique admin token}
+      TYNK_ORG: ${TYNK_ORG:-default}
+      TYNK_STALL_MS: ${TYNK_STALL_MS:-300000}
+      TYNK_CLOUD_WAIT_MS: ${TYNK_CLOUD_WAIT_MS:-90000}
+      TYNK_DENY: ${TYNK_DENY:-paid}
+      DATABASE_URL: postgres://tynk:${DB_PASSWORD}@db:5432/tynk
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:4322/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  postgres:

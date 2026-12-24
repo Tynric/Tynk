@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Muse 额度上报 · Tynk</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f4f7;
+        color: #152235;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 480px;
+        margin: auto;
+        padding: 32px 20px;
+      }
+      small,
+      p {
+        color: #5a687a;
+        font-size: 14px;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 6px 0;
+      }
+      textarea,
+      button,
+      section {
+        width: 100%;
+        font: inherit;
+        border-radius: 16px;
+        border: 0;
+        padding: 16px;
+        background: white;
+      }
+      textarea {
+        resize: vertical;
+        height: 146px;
+        border: 1px solid #d7dce4;
+      }
+      section {
+        margin: 14px 0;
+        padding: 18px;
+      }
+      b {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      meter,
+      progress {
+        display: block;
+        width: 100%;
+        height: 10px;
+        accent-color: #1266cf;
+      }
+      section div {
+        margin: 6px 0;
+        color: #536075;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #e0e5ec;
+        margin: 18px 0;
+      }
+      button {
+        color: white;
+        background: #125fc6;
+        font-weight: 600;
+        padding: 13px;
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #111720;
+          color: white;
+        }
+        section,
+        textarea {
+          background: #1f2937;
+          color: white;
+        }
+        small,
+        p,
+        section div {
+          color: #cbd5e1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>TYNK　/　MUSE</small>
+      <h1>上报当前额度</h1>
+      <p>在 Muse 设置截图中长按，复制两条额度的文字，粘贴到下方。只发送预览中的数字、额度类型和时间。</p>
+      <textarea aria-label="额度文字" placeholder="粘贴用量文字，也可输入「剩余 … 亿个词元」"></textarea>
+      <section id="preview" aria-live="polite">等待粘贴</section>
+      <button disabled>确认上报</button>
+      <p role="status"></p>
+      <p>这是一次手动上报。链接仅供当前成员使用，请勿转发或粘贴登录凭据。</p>
+    </main>
+    <script src="muse-report/parse.js"></script>
+    <script src="muse-report/phone.js"></script>
+  </body>
+</html>

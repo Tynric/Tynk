@@ -1,0 +1,533 @@
+{
+  "rooms": [
+    {
+      "id": "room-main",
+      "name": "Tynk 2.5 Fixture Project",
+      "group": "Fixtures",
+      "leadName": "Human",
+      "workspacePath": "__REPO_ROOT__",
+      "workspacePaths": ["__REPO_ROOT__"],
+      "description": "Synthetic Tynk 2.5 compatibility fixture covering public chat, same-name seat whispers, archives, memory, map graph, and team tasks.",
+      "mode": "orchestrated",
+      "paused": false,
+      "turnLock": 0,
+      "autoTurnsUsed": 0,
+      "seqCounter": 7,
+      "currentMapNodeId": "node-decision-1",
+      "cliPermission": "workspace_write",
+      "memory": {
+        "version": 2,
+        "items": [
+          {
+            "id": "mem-active-1",
+            "text": "Keep local-only offline compatibility for desktop workspaces.",
+            "source": "Human",
+            "at": 1765000000100,
+            "expires": 2000000000000
+          },
+          {
+            "id": "mem-expired-1",
+            "text": "Expired synthetic note that must not leak into new prompts.",
+            "source": "Human",
+            "at": 1764000000100,
+            "expires": 1764100000100
+          }
+        ]
+      },
+      "compact": {
+        "seq": 2,
+        "text": "Synthetic public summary covering initial kickoff."
+      },
+      "createdAt": 1765000000000
+    },
+    {
+      "id": "room-thread-1",
+      "name": "Fixture Branch Thread",
+      "group": "Fixtures",
+      "leadName": "Human",
+      "workspacePath": "__REPO_ROOT__",
+      "workspacePaths": ["__REPO_ROOT__"],
+      "description": "Child thread linked to room-main.",
+      "mode": "orchestrated",
+      "paused": false,
+      "turnLock": 0,
+      "autoTurnsUsed": 0,
+      "seqCounter": 1,
+      "cliPermission": "read_only",
+      "thread": {
+        "kind": "thread",
+        "parentId": "room-main",
+        "dependsOn": [],
+        "waiting": false,
+        "sourceId": "msg-pub-2",
+        "source": "Human · [DECISION] Use SQLite WAL for desktop durability.",
+        "autoClose": true
+      },
+      "createdAt": 1765000005000
+    },
+    {
+      "id": "room-thread-2",
+      "name": "Dependent Downstream Thread",
+      "group": "Fixtures",
+      "leadName": "Human",
+      "workspacePath": "__REPO_ROOT__",
+      "workspacePaths": ["__REPO_ROOT__"],
+      "description": "Downstream branch depending on room-thread-1.",
+      "mode": "orchestrated",
+      "paused": false,
+      "turnLock": 0,
+      "autoTurnsUsed": 0,
+      "seqCounter": 0,
+      "cliPermission": "read_only",
+      "thread": {
+        "kind": "thread",
+        "parentId": "room-main",
+        "dependsOn": ["room-thread-1"],
+        "waiting": true,
+        "goal": "Verify downstream unlock after upstream thread completes.",
+        "autoClose": true
+      },
+      "createdAt": 1765000006000
+    }
+  ],
+  "agents": [
+    {
+      "id": "seat-codex-1",
+      "name": "Codex",
+      "clientType": "codex",
+      "role": "Backend Architect",
+      "skills": ["sqlite", "migration"],
+      "color": "#10b981",
+      "status": "offline",
+      "roomId": "room-main",
+      "muted": false,
+      "lastSeenAt": 1765000001000,
+      "messageCount": 2,
+      "everConnected": true,
+      "inputTokens": 400,
+      "outputTokens": 220,
+      "quotaLimitTokens": 200000,
+      "manualRemainingPct": null,
+      "permissionLevel": "full",
+      "cliPermission": "workspace_write"
+    },
+    {
+      "id": "seat-codex-2",
+      "name": "Codex",
+      "clientType": "custom",
+      "role": "Security Reviewer",
+      "skills": ["review", "privacy"],
+      "color": "#64748b",
+      "status": "offline",
+      "roomId": "room-main",
+      "muted": false,
+      "lastSeenAt": 1765000001100,
+      "messageCount": 1,
+      "everConnected": true,
+      "inputTokens": 180,
+      "outputTokens": 90,
+      "quotaLimitTokens": 200000,
+      "manualRemainingPct": null,
+      "permissionLevel": "read_only",
+      "cliPermission": "read_only"
+    },
+    {
+      "id": "seat-claude-1",
+      "name": "Claude",
+      "clientType": "claude-code",
+      "role": "Frontend Sync Engineer",
+      "skills": ["sync", "react"],
+      "color": "#f97316",
+      "status": "offline",
+      "roomId": "room-main",
+      "muted": false,
+      "lastSeenAt": 1765000001200,
+      "messageCount": 1,
+      "everConnected": true,
+      "inputTokens": 250,
+      "outputTokens": 140,
+      "quotaLimitTokens": 200000,
+      "manualRemainingPct": null,
+      "permissionLevel": "full",
+      "cliPermission": "workspace_write"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-pub-1",
+      "seq": 1,
+      "roomId": "room-main",
+      "senderName": "Human",
+      "senderType": "human",
+      "content": "Kickoff: verify Tynk 2.5 compatibility sample.",
+      "mentions": [],
+      "messageType": "chat",
+      "createdAt": 1765000001000
+    },
+    {
+      "id": "msg-pub-2",
+      "seq": 2,
+      "roomId": "room-main",
+      "senderName": "Human",
+      "senderType": "human",
+      "content": "[DECISION] Use SQLite WAL for desktop durability.",
+      "mentions": [],
+      "messageType": "chat",
+      "tags": ["DECISION"],
+      "replyTo": {
+        "id": "msg-pub-1",
+        "seq": 1,
+        "senderName": "Human",
+        "preview": "Kickoff: verify Tynk 2.5 compatibility sample."
+      },
+      "createdAt": 1765000002000
+    },
+    {
+      "id": "msg-dm-seat1",
+      "seq": 3,
+      "roomId": "room-main",
+      "senderName": "Human",
+      "senderType": "human",
+      "content": "Private note strictly for seat-codex-1 (Backend).",
+      "mentions": [],
+      "messageType": "chat",
+      "whisperTo": "Codex",
+      "whisperSeatId": "seat-codex-1",
+      "createdAt": 1765000003000
+    },
+    {
+      "id": "msg-dm-seat1-reply",
+      "seq": 4,
+      "roomId": "room-main",
+      "senderName": "Codex",
+      "senderType": "agent",
+      "clientType": "codex",
+      "senderRole": "Backend Architect",
+      "senderColor": "#10b981",
+      "content": "Acknowledged privately from seat-codex-1.",
+      "mentions": [],
+      "messageType": "chat",
+      "whisperTo": "Human",
+      "whisperSeatId": "seat-codex-1",
+      "replyTo": {
+        "id": "msg-dm-seat1",
+        "seq": 3,
+        "senderName": "Human",
+        "preview": "Private note strictly for seat-codex-1 (Backend)."
+      },
+      "createdAt": 1765000003500
+    },
+    {
+      "id": "msg-dm-seat2",
+      "seq": 5,
+      "roomId": "room-main",
+      "senderName": "Human",
+      "senderType": "human",
+      "content": "Private note strictly for seat-codex-2 (Reviewer).",
+      "mentions": [],
+      "messageType": "chat",
+      "whisperTo": "Codex",
+      "whisperSeatId": "seat-codex-2",
+      "createdAt": 1765000004000
+    },
+    {
+      "id": "msg-dm-seat2-reply",
+      "seq": 6,
+      "roomId": "room-main",
+      "senderName": "Codex",
+      "senderType": "agent",
+      "clientType": "custom",
+      "senderRole": "Security Reviewer",
+      "senderColor": "#64748b",
+      "content": "Acknowledged privately from seat-codex-2.",
+      "mentions": [],
+      "messageType": "chat",
+      "whisperTo": "Human",
+      "whisperSeatId": "seat-codex-2",
+      "replyTo": {
+        "id": "msg-dm-seat2",
+        "seq": 5,
+        "senderName": "Human",
+        "preview": "Private note strictly for seat-codex-2 (Reviewer)."
+      },
+      "createdAt": 1765000004500
+    },
+    {
+      "id": "msg-pub-3",
+      "seq": 7,
+      "roomId": "room-main",
+      "senderName": "Claude",
+      "senderType": "agent",
+      "clientType": "claude-code",
+      "senderRole": "Frontend Sync Engineer",
+      "senderColor": "#f97316",
+      "content": "[STATUS] Sync protocol draft ready.",
+      "mentions": [],
+      "messageType": "chat",
+      "tags": ["STATUS"],
+      "createdAt": 1765000005000
+    },
+    {
+      "id": "msg-thread-1",
+      "seq": 1,
+      "roomId": "room-thread-1",
+      "senderName": "Tynk",
+      "senderType": "system",
+      "content": "从「Tynk 2.5 Fixture Project」分叉\nHuman · [DECISION] Use SQLite WAL for desktop durability.",
+      "workflowReceipt": true,
+      "mentions": [],
+      "messageType": "system",
+      "createdAt": 1765000005100
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-room-1",
+      "roomId": "room-main",
+      "title": "Design SQLite schema",
+      "description": "Define tables for workspace state and event log.",
+      "acceptanceCriteria": "All 2.5 fields preserved losslessly.",
+      "reviewer": "Claude",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "Codex",
+      "createdBy": "Human",
+      "createdAt": 1765000002000,
+      "updatedAt": 1765000004000
+    },
+    {
+      "id": "task-room-2",
+      "roomId": "room-main",
+      "title": "Verify incremental SSE replay",
+      "description": "Check reconnect convergence without full snapshots.",
+      "status": "review",
+      "priority": "medium",
+      "assignee": "Claude",
+      "createdBy": "Human",
+      "createdAt": 1765000002500,
+      "updatedAt": 1765000004500
+    }
+  ],
+  "teams": [
+    {
+      "id": "room-main",
+      "name": "Tynk 2.5 Fixture Project",
+      "org": "desktop",
+      "version": 4,
+      "created": 1765000000000,
+      "paused": false,
+      "archived": false,
+      "mode": "auto",
+      "rights": ["discuss", "plan", "review", "code", "sync", "integrate"],
+      "budget": 0,
+      "spent": 0,
+      "demo": false,
+      "agents": [
+        {
+          "id": "seat-codex-1",
+          "name": "Codex",
+          "channel": "codex",
+          "skills": ["sqlite", "migration"],
+          "subscriptions": [],
+          "rights": ["discuss", "plan", "review", "code"],
+          "lastSeen": 1765000001000,
+          "disabled": false,
+          "readyAt": 0,
+          "watchUntil": 0
+        },
+        {
+          "id": "seat-claude-1",
+          "name": "Claude",
+          "channel": "cli",
+          "skills": ["sync", "react"],
+          "subscriptions": [],
+          "rights": ["discuss", "plan", "review", "code"],
+          "lastSeen": 1765000001200,
+          "disabled": false,
+          "readyAt": 0,
+          "watchUntil": 0
+        }
+      ],
+      "tasks": [
+        {
+          "id": "team-task-running",
+          "goal": "Upgrade desktop storage",
+          "title": "Migrate JSON state to SQLite",
+          "criteria": "Zero message loss on SIGKILL",
+          "kind": "code",
+          "phase": "running",
+          "requires": [],
+          "rights": ["discuss", "code"],
+          "priority": 1,
+          "created": 1765000001500,
+          "readyAt": 1765000001500,
+          "failures": 0,
+          "skip": [],
+          "run": "team-run-active-1",
+          "worker": "seat-codex-1",
+          "revision": 1,
+          "reviews": [],
+          "depth": 0,
+          "risk": "normal"
+        },
+        {
+          "id": "team-task-approval",
+          "goal": "Upgrade desktop storage",
+          "title": "Write back schema migration to workspace",
+          "criteria": "Human approval before writeback",
+          "kind": "code",
+          "phase": "approval",
+          "requires": ["team-task-running"],
+          "rights": ["discuss", "code", "integrate"],
+          "priority": 2,
+          "created": 1765000001600,
+          "readyAt": 1765000001600,
+          "failures": 0,
+          "skip": [],
+          "revision": 1,
+          "reviews": [],
+          "depth": 1,
+          "risk": "high",
+          "approved": false
+        }
+      ],
+      "runs": [
+        {
+          "id": "team-run-active-1",
+          "task": "team-task-running",
+          "member": "seat-codex-1",
+          "step": "execute",
+          "started": 1765000003000,
+          "lease": 1765000183000,
+          "last": 1765000004000,
+          "revision": 1
+        }
+      ],
+      "notes": [
+        {
+          "id": "team-note-1",
+          "by": "Human",
+          "at": 1765000001500,
+          "text": "Upgrade desktop storage",
+          "type": "goal"
+        }
+      ],
+      "assets": []
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art-status-main",
+      "roomId": "room-main",
+      "title": "项目状态文档",
+      "type": "markdown",
+      "pinned": true,
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "content": "# Status\nSynthetic fixture status document.",
+          "author": "System",
+          "summary": "Initial status",
+          "createdAt": 1765000000500
+        }
+      ],
+      "updatedAt": 1765000000500
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-archive-1",
+      "roomId": "room-main",
+      "name": "对话归档-fixture.md",
+      "content": "# Archived Transcript\n- Human: Archived kickoff message 1\n- Human: Archived kickoff message 2",
+      "mimeType": "text/markdown",
+      "uploadedBy": "System",
+      "createdAt": 1765000000900,
+      "archive": [
+        {
+          "id": "msg-archived-1",
+          "seq": 1001,
+          "roomId": "room-main",
+          "senderName": "Human",
+          "senderType": "human",
+          "content": "Archived kickoff message 1",
+          "mentions": [],
+          "messageType": "chat",
+          "createdAt": 1765000000700
+        },
+        {
+          "id": "msg-archived-2",
+          "seq": 1002,
+          "roomId": "room-main",
+          "senderName": "Human",
+          "senderType": "human",
+          "content": "Archived kickoff message 2",
+          "mentions": [],
+          "messageType": "chat",
+          "createdAt": 1765000000800
+        }
+      ]
+    },
+    {
+      "id": "res-doc-1",
+      "roomId": "room-main",
+      "name": "architecture-notes.md",
+      "content": "# Architecture Notes\nSynthetic shared resource content.",
+      "mimeType": "text/markdown",
+      "uploadedBy": "Human",
+      "createdAt": 1765000001800
+    }
+  ],
+  "mapNodes": [
+    {
+      "id": "node-branch-1",
+      "roomId": "room-main",
+      "type": "branch",
+      "summary": "Storage reliability track",
+      "parentId": null,
+      "createdAt": 1765000001000,
+      "createdBy": "Human"
+    },
+    {
+      "id": "node-decision-1",
+      "roomId": "room-main",
+      "type": "decision",
+      "summary": "Adopt SQLite WAL storage",
+      "parentId": "node-branch-1",
+      "messageSeq": 2,
+      "createdAt": 1765000002000,
+      "createdBy": "Human"
+    },
+    {
+      "id": "node-deliverable-1",
+      "roomId": "room-main",
+      "type": "deliverable",
+      "summary": "Durability test suite",
+      "parentId": "node-decision-1",
+      "taskId": "task-room-1",
+      "createdAt": 1765000003000,
+      "createdBy": "Codex"
+    }
+  ],
+  "mapEdges": [
+    {
+      "id": "edge-1",
+      "roomId": "room-main",
+      "fromNodeId": "node-branch-1",
+      "toNodeId": "node-decision-1",
+      "status": "adopted",
+      "label": "decision",
+      "createdAt": 1765000002000
+    },
+    {
+      "id": "edge-2",
+      "roomId": "room-main",
+      "fromNodeId": "node-decision-1",
+      "toNodeId": "node-deliverable-1",
+      "status": "active",
+      "label": "depends_on",
+      "createdAt": 1765000003000
+    }
+  ]
+}

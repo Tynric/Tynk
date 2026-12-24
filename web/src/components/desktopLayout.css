@@ -1,0 +1,32 @@
+/* Reading layout leaves permissions, delivery status and all project actions accessible. */
+html[data-tynk-layout='knowledge'] .tynk-main {
+  --measure: 680px;
+}
+html[data-tynk-layout='knowledge'] .timeline .thread {
+  gap: 21px;
+}
+html[data-tynk-layout='knowledge'] .timeline .turn .markdown-body :is(p, li, ol, ul) {
+  line-height: 1.75;
+}
+html[data-tynk-layout='knowledge'] .timeline .turn .markdown-body :is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+@media (hover: hover) {
+  html[data-tynk-layout='knowledge'] .timeline .turn:not(:hover):not(:focus-within) .turn-time {
+    opacity: 0;
+  }
+}
+@media (max-width: 767px) {
+  .tynk-settings .settings-pane .flex.justify-between {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .tynk-settings .settings-pane :is(select, input, button),
+  .tynk-connect :is(input, select, .min-w-0) {
+    max-width: 100%;
+  }
+  .tynk-connect .flex.items-center.gap-2 {
+    flex-wrap: wrap;
+  }
+}

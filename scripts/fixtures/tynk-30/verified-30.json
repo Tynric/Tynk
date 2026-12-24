@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-14T03:32:10.704Z",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.16.0",
+    "storageEngine": "default"
+  },
+  "reproCommand": "node scripts/test-durability.mjs --strict",
+  "fixtureVerification": {
+    "ok": true,
+    "isolatedDataDirVerified": true,
+    "rooms": 3,
+    "sameNameSeats": 2,
+    "messages": 8,
+    "archivedMessages": 2,
+    "memoryNotes": 2,
+    "mapNodes": 3,
+    "mapEdges": 2,
+    "teamTasks": 2,
+    "trashBatches": 1,
+    "workspaceFiles": 1
+  },
+  "baselines": {
+    "crashDurability": {
+      "sent": 20,
+      "survived": 20,
+      "lost": 0
+    },
+    "reconnectDedup": {
+      "expectedUniqueMessages": 5,
+      "actualMessagesOnServer": 5,
+      "serverDuplicateCount": 0,
+      "usedLastEventId": true,
+      "reconnectFullSnapshots": 0,
+      "reconnectDeltaEvents": 6
+    },
+    "scale10kPlus100": {
+      "historyMessages": 10000,
+      "newMessages": 100,
+      "initialSnapshotBytes": 2830232,
+      "subsequentSseBytes": 97755,
+      "postInitFullSnapshotCount": 0,
+      "postInitDeltaEventCount": 107,
+      "writeLatencyMs": {
+        "min": 1.23,
+        "p50": 2.15,
+        "p95": 3.92,
+        "p99": 7.88,
+        "max": 57.83
+      }
+    }
+  }
+}

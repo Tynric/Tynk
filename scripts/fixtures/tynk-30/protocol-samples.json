@@ -1,0 +1,147 @@
+{
+  "protocolVersion": "3.0",
+  "workspaceEpoch": "ep_fixture_0001",
+  "initialSnapshotMeta": {
+    "workspaceEpoch": "ep_fixture_0001",
+    "commitSeq": 10,
+    "scope": "owner",
+    "scopeSeq": 10,
+    "minRetainedScopeSeq": 1,
+    "storageEngine": "sqlite"
+  },
+  "events": [
+    {
+      "workspaceEpoch": "ep_fixture_0001",
+      "commitSeq": 11,
+      "scope": "owner",
+      "scopeSeq": 11,
+      "eventId": "evt-11",
+      "eventType": "message.created",
+      "objectId": "msg-11",
+      "roomId": "room-main",
+      "commandId": "cmd-msg-11",
+      "visibility": { "level": "public", "roomId": "room-main" },
+      "createdAt": 1765100001000,
+      "payload": {
+        "message": {
+          "id": "msg-11",
+          "seq": 8,
+          "roomId": "room-main",
+          "senderName": "Human",
+          "senderType": "human",
+          "content": "Initial incremental event",
+          "mentions": [],
+          "messageType": "chat",
+          "createdAt": 1765100001000
+        }
+      }
+    },
+    {
+      "workspaceEpoch": "ep_fixture_0001",
+      "commitSeq": 12,
+      "scope": "owner",
+      "scopeSeq": 12,
+      "eventId": "evt-12",
+      "eventType": "message.updated",
+      "objectId": "msg-11",
+      "roomId": "room-main",
+      "commandId": "cmd-edit-11",
+      "visibility": { "level": "public", "roomId": "room-main" },
+      "createdAt": 1765100002000,
+      "payload": {
+        "message": {
+          "id": "msg-11",
+          "seq": 8,
+          "roomId": "room-main",
+          "senderName": "Human",
+          "senderType": "human",
+          "content": "Initial incremental event (edited)",
+          "mentions": [],
+          "messageType": "chat",
+          "edited": true,
+          "createdAt": 1765100001000
+        }
+      }
+    },
+    {
+      "workspaceEpoch": "ep_fixture_0001",
+      "commitSeq": 13,
+      "scope": "owner",
+      "scopeSeq": 13,
+      "eventId": "evt-13",
+      "eventType": "message.created",
+      "objectId": "msg-13-dm",
+      "roomId": "room-main",
+      "commandId": "cmd-dm-13",
+      "visibility": { "level": "private_seat", "roomId": "room-main", "seatId": "seat-codex-1" },
+      "createdAt": 1765100003000,
+      "payload": {
+        "message": {
+          "id": "msg-13-dm",
+          "seq": 9,
+          "roomId": "room-main",
+          "senderName": "Human",
+          "senderType": "human",
+          "content": "Private seat-codex-1 note",
+          "mentions": [],
+          "messageType": "chat",
+          "whisperTo": "Codex",
+          "whisperSeatId": "seat-codex-1",
+          "createdAt": 1765100003000
+        }
+      }
+    },
+    {
+      "workspaceEpoch": "ep_fixture_0001",
+      "commitSeq": 14,
+      "scope": "owner",
+      "scopeSeq": 14,
+      "eventId": "evt-14",
+      "eventType": "message.deleted",
+      "objectId": "msg-11",
+      "roomId": "room-main",
+      "visibility": { "level": "public", "roomId": "room-main" },
+      "createdAt": 1765100004000,
+      "payload": { "roomId": "room-main", "messageIds": ["msg-11"] }
+    },
+    {
+      "workspaceEpoch": "ep_fixture_0002_restored",
+      "commitSeq": 1,
+      "scope": "owner",
+      "scopeSeq": 1,
+      "eventId": "evt-reset-1",
+      "eventType": "workspace.reset",
+      "objectId": "workspace",
+      "visibility": { "level": "public" },
+      "createdAt": 1765100010000,
+      "payload": { "reason": "backup_restored" }
+    }
+  ],
+  "taskAttempts": [
+    {
+      "attemptId": "att-001",
+      "taskId": "team-task-running",
+      "roomId": "room-main",
+      "seatId": "seat-codex-1",
+      "step": "execute",
+      "status": "needs_verification",
+      "externalCallDispatched": true,
+      "providerSessionId": "codex-thread-xyz",
+      "leaseExpiresAt": 1765100180000,
+      "createdAt": 1765100000000,
+      "updatedAt": 1765100005000,
+      "errorReason": "Process terminated after external CLI invocation; outcome unknown"
+    },
+    {
+      "attemptId": "att-002",
+      "taskId": "team-task-approval",
+      "roomId": "room-main",
+      "seatId": "seat-codex-1",
+      "step": "integrate",
+      "status": "waiting_approval",
+      "externalCallDispatched": false,
+      "createdAt": 1765100001000,
+      "updatedAt": 1765100006000
+    }
+  ]
+}

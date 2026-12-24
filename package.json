@@ -1,0 +1,41 @@
+{
+  "name": "ai-roundtable-mcp-hub",
+  "version": "2.6.0",
+  "private": true,
+  "description": "Zero-API Multi-Agent Collaboration Platform powered by MCP + Web Roundtable Workspace",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "predev": "tsc -p v2/tsconfig.hub.json",
+    "dev": "concurrently -n SERVER,WEB -c cyan,magenta \"npm run dev --workspace=server\" \"npm run dev --workspace=web\"",
+    "start": "node server/dist/index.js",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:web": "npm run dev --workspace=web",
+    "mcp:stdio": "npm run mcp:stdio --workspace=server",
+    "build": "npm run build --workspace=server && npm run build --workspace=web",
+    "pack:mac": "node scripts/pack-tynk-mac-dmg.mjs",
+    "pack:win": "node scripts/pack-tynk-win.mjs",
+    "test:security": "npm run build --workspace=server && node scripts/test-security-hardening.mjs",
+    "test:cli-import": "npm run build --workspace=server && node scripts/test-cli-import.mjs",
+    "test:muse-approval-daemon": "npm run build --workspace=server && node scripts/test-muse-approval-daemon.mjs",
+    "test:gemini-accounts": "npm run build --workspace=server && node scripts/test-gemini-accounts.mjs",
+    "test:guided-team": "npm run build --workspace=server && node --experimental-test-module-mocks scripts/test-guided-team.mjs",
+    "test:cloud-work": "npm run build --workspace=server && node --experimental-test-module-mocks scripts/test-cloud-work.mjs",
+    "test:muse": "npm run build && node scripts/test-muse-quota.mjs",
+    "test:muse-peers": "npm run build --workspace=server && node scripts/test-muse-peers.mjs",
+    "verify:collaboration": "npm run build && node scripts/test-composer-add.mjs && node scripts/test-contact-modes.mjs && node scripts/test-parallel-inbox.mjs && node scripts/test-dispatch-stdio.mjs && node scripts/test-review-cycle.mjs && node scripts/test-tynk-ui.mjs && node scripts/test-coordination.mjs && node --experimental-test-module-mocks scripts/test-guided-team.mjs && node --experimental-test-module-mocks scripts/test-cloud-work.mjs && node scripts/test-team-budgets.mjs && node scripts/test-muse-cloud.mjs && node scripts/test-muse-peers.mjs && node scripts/test-muse-approvals.mjs",
+    "test:composer-add": "npm run build && node scripts/test-composer-add.mjs",
+    "test:contacts": "npm run build && node scripts/test-contact-modes.mjs",
+    "test:desktop": "node scripts/test-privacy.mjs && node scripts/test-message-trash.mjs && node --import tsx scripts/test-swarm-workflow.mjs && node scripts/test-swarm-interface.mjs && node scripts/test-coordination.mjs && node scripts/test-tynk-ui.mjs && node scripts/test-tynk.mjs && node scripts/test-upgrade.mjs",
+    "test:team-budgets": "npm run build --workspace=server && node scripts/test-team-budgets.mjs",
+    "test:coordination": "node scripts/test-coordination.mjs",
+    "v2:setup": "npm --prefix v2 ci && npm --prefix v2 run build",
+    "v2": "npm --prefix v2 start",
+    "v2:test": "npm --prefix v2 run check && npm --prefix v2 test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

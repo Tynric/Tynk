@@ -1,0 +1,5 @@
+{$TYNK_DOMAIN} {
+  reverse_proxy 127.0.0.1:{$LOCAL_PORT:4322} {
+    flush_interval -1
+  }
+}

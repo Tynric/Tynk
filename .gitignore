@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+server/dist/
+web/dist/
+desktop/*.app/
+desktop/dist/
+desktop/icon.iconset/
+desktop/*.icns
+desktop-win/node_modules/
+desktop-win/hub-stage/
+desktop-win/build/
+desktop-win/node-bin/
+*.tsbuildinfo
+
+# Local runtime data, state, logs & access tokens (NEVER commit!)
+data/
+.tynk-media/
+tynk-files/
+*.log
+.env
+.env.*
+
+# macOS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Customer releases
+/release/
+
+# Local project notes and credentials
+/server/项目状态.md
+*.pem
+*.key
+*.p12
+*.pfx

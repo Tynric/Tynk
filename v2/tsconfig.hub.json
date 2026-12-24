@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {"declaration": true, "outDir":"./hub-core"},
+  "include":["src/model.ts","src/contacts.ts","src/engine.ts","src/schedule.ts","src/workspace.ts","src/prompt.ts","src/warm.ts"]
+}

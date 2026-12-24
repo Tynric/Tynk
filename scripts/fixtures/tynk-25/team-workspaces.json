@@ -1,0 +1,8 @@
+{
+  "room-main": {
+    "root": "__REPO_ROOT__",
+    "files": ["demo.js"],
+    "test": ["__NODE_EXEC__", "--check", "./demo.js"],
+    "writeback": false
+  }
+}

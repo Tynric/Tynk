@@ -1,0 +1,32 @@
+[
+  {
+    "id": "trash-batch-fixture-1",
+    "roomId": "room-main",
+    "roomCreatedAt": 1765000000000,
+    "movedAt": 1765000009000,
+    "messages": [
+      {
+        "id": "msg-trashed-pub-1",
+        "seq": 901,
+        "roomId": "room-main",
+        "senderName": "Human",
+        "senderType": "human",
+        "content": "Trashed public message 1 (synthetic)",
+        "mentions": [],
+        "messageType": "chat",
+        "createdAt": 1765000000600
+      },
+      {
+        "id": "msg-trashed-pub-2",
+        "seq": 902,
+        "roomId": "room-main",
+        "senderName": "Human",
+        "senderType": "human",
+        "content": "Trashed public message 2 (synthetic)",
+        "mentions": [],
+        "messageType": "chat",
+        "createdAt": 1765000000650
+      }
+    ]
+  }
+]

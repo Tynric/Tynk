@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muse Login Bar</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #f6f8fc;
+        font-family: 'Segoe UI', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+        color: #1e293b;
+        user-select: none;
+      }
+      .bar {
+        height: 56px;
+        padding: 0 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid #dbe4f0;
+        background: linear-gradient(180deg, #fafcff 0%, #f1f5fb 100%);
+      }
+      .status-wrap {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        flex-shrink: 0;
+        background: #2563eb;
+      }
+      .dot.checking {
+        background: #d97706;
+        animation: pulse 1.1s ease-in-out infinite;
+      }
+      .dot.success {
+        background: #16a34a;
+      }
+      .dot.error {
+        background: #dc2626;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.82);
+        }
+      }
+      .status-text {
+        font-size: 12.5px;
+        line-height: 1.35;
+        color: #334155;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .status-text.error {
+        color: #b91c1c;
+        font-weight: 500;
+      }
+      .status-text.success {
+        color: #15803d;
+        font-weight: 600;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      button {
+        appearance: none;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 11px;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        white-space: nowrap;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        border: 1px solid #2563eb;
+        background: #2563eb;
+        color: #ffffff;
+      }
+      .btn-primary:hover:not(:disabled) {
+        background: #1d4ed8;
+      }
+      .btn-secondary {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+      }
+      .btn-secondary:hover:not(:disabled) {
+        background: #f8fafc;
+        border-color: #94a3b8;
+      }
+      .btn-warn {
+        border: 1px solid #f59e0b;
+        background: #fffbeb;
+        color: #b45309;
+      }
+      .btn-warn:hover:not(:disabled) {
+        background: #fef3c7;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <div class="status-wrap">
+        <span id="dot" class="dot"></span>
+        <span id="status" class="status-text" title="独立无痕登录窗口：完成登录后会自动导入 Tynk，若未自动跳转可点击右侧「我已登录，立即导入」">
+          独立无痕登录窗口：完成登录后会自动导入 Tynk，也可随时点击右侧按钮手动导入
+        </span>
+      </div>
+      <div class="actions">
+        <button id="copyBtn" type="button" class="btn-secondary">复制 Cookie</button>
+        <button id="saveOnlyBtn" type="button" class="btn-warn hidden">先保存登录态</button>
+        <button id="importBtn" type="button" class="btn-primary">我已登录，立即导入</button>
+      </div>
+    </div>
+    <script>
+      const dot = document.getElementById('dot');
+      const statusEl = document.getElementById('status');
+      const copyBtn = document.getElementById('copyBtn');
+      const saveOnlyBtn = document.getElementById('saveOnlyBtn');
+      const importBtn = document.getElementById('importBtn');
+
+      function renderState(state) {
+        if (!state || typeof state !== 'object') return;
+        const kind = state.kind || 'idle';
+        const text = state.text || '';
+        dot.className = 'dot ' + kind;
+        statusEl.className = 'status-text ' + (kind === 'error' || kind === 'success' ? kind : '');
+        statusEl.textContent = text;
+        statusEl.title = text;
+
+        const busy = Boolean(state.checking) || kind === 'success';
+        importBtn.disabled = busy;
+        importBtn.textContent = state.checking ? '验证导入中…' : '我已登录，立即导入';
+
+        saveOnlyBtn.classList.toggle('hidden', !state.canSaveUnverified || kind === 'success');
+        saveOnlyBtn.disabled = busy;
+      }
+
+      importBtn.addEventListener('click', () => {
+        window.tynkMuseLogin?.triggerImport();
+      });
+
+      saveOnlyBtn.addEventListener('click', () => {
+        window.tynkMuseLogin?.saveCookieOnly();
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const res = await window.tynkMuseLogin?.copyCookie();
+        if (res && res.ok) {
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = '已复制 ✓';
+          setTimeout(() => {
+            copyBtn.textContent = prev;
+          }, 1800);
+        } else {
+          renderState({
+            kind: 'error',
+            checking: false,
+            text: (res && res.error) || '暂未检测到 Muse Cookie，请先完成登录。',
+          });
+        }
+      });
+
+      window.tynkMuseLogin?.onState(renderState);
+    </script>
+  </body>
+</html>

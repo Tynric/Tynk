@@ -1,0 +1,11 @@
+dist/
+build/
+.local/
+*.tar.gz
+coverage/
+.env*
+*.key
+*.backup.json
+node_modules/
+release/
+hub-core/
