@@ -28,6 +28,7 @@ import {
   extractHistoryMediaRefs,
   extractHistoryWidgets,
   extractPresentationLinks,
+  fetchMuseCloudQuota,
   runMuseCloudChat,
   testMuseCloudConnection,
 } from '../server/dist/muse-cloud/client.js';
@@ -617,6 +618,66 @@ HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settin
   console.log('✓ Windows / Electron system proxy parsers passed');
 }
 
+async function testQuota409AutoRediscovery() {
+  const origFetch = globalThis.fetch;
+  const origin = 'https://mock-quota-409.muse.local';
+  const rotatedActionId = '99aa11bb22cc33dd44ee55ff6600112233445566';
+  let pageHits = 0;
+  let chunkHits = 0;
+
+  globalThis.fetch = async (input, init) => {
+    const url = typeof input === 'string' ? input : input.toString();
+    const method = (init?.method || 'GET').toUpperCase();
+    if (url === `${origin}/` && method === 'POST') {
+      const headers = new Headers(init?.headers);
+      const actionId = headers.get('next-action');
+      if (actionId !== rotatedActionId) {
+        return new Response('Server Action unavailable.', { status: 409 });
+      }
+      const rsc = [
+        '0:{"a":"$@1","q":"","i":false}',
+        '1:{"success":true,"subscription":{"tier":{"name":"Muse Free","tierCode":"HATCH_FREE","isPaid":false},"usage":{"percentUsed":42.5,"quotaStatus":"SUFFICIENT"},"statusSubtitle":"Weekly limit resets on Dec 29","usageRowLabel":"Free plan","usageRowValueLabel":"42.5% used"}}',
+      ].join('\n');
+      return new Response(rsc, { status: 200, headers: { 'content-type': 'text/x-component' } });
+    }
+    if (url === `${origin}/` && method === 'GET') {
+      pageHits += 1;
+      await new Promise((r) => setTimeout(r, 20));
+      return new Response(
+        '<html><script src="/_next/static/immutable/chunks/sub-action.js"></script></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } },
+      );
+    }
+    if (url === `${origin}/_next/static/immutable/chunks/sub-action.js`) {
+      chunkHits += 1;
+      return new Response(
+        `;let c=(0,b.createServerReference)("${rotatedActionId}",b.callServer,void 0,b.findSourceMapURL,"fetchSubscriptionAction");`,
+        { status: 200, headers: { 'content-type': 'application/javascript' } },
+      );
+    }
+    return new Response('not found', { status: 404 });
+  };
+
+  try {
+    const results = await Promise.all([
+      fetchMuseCloudQuota({ cookieHeader: 'hatch_sess=a' }, { controlOrigin: origin }),
+      fetchMuseCloudQuota({ cookieHeader: 'hatch_sess=b' }, { controlOrigin: origin }),
+      fetchMuseCloudQuota({ cookieHeader: 'hatch_sess=c' }, { controlOrigin: origin }),
+    ]);
+    for (const res of results) {
+      assert.equal(res.ok, true, res.error || 'Expected quota fetch to recover from HTTP 409');
+      assert.equal(res.quota?.percentUsed, 42.5);
+      assert.equal(res.quota?.percentRemaining, 57.5);
+      assert.equal(res.quota?.tierName, 'Muse Free');
+    }
+    assert.equal(pageHits, 1, `Expected single-flight page scan across 3 concurrent accounts, got ${pageHits}`);
+    assert.equal(chunkHits, 1, `Expected single-flight chunk scan across 3 concurrent accounts, got ${chunkHits}`);
+    console.log('✓ Muse quota HTTP 409 auto-rediscovery & single-flight dedup passed');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+}
+
 testProtobuf();
 testNoiseHandshakeAndChunkedRpc();
 testCookieParser();
@@ -624,5 +685,6 @@ testNdjsonParser();
 testHistoryCompletionClassifier();
 testPresentationExtraction();
 testProxyParsers();
+await testQuota409AutoRediscovery();
 await testMockControlPlaneAndNoiseWsInProcess();
 console.log('\nALL MUSE CLOUD DIRECT TESTS PASSED');

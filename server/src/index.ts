@@ -2235,8 +2235,7 @@ app.post('/api/muse-cloud/accounts/:id/quota', async (c) => {
     quota: result.ok && result.quota
       ? result.quota
       : {
-          ...(account.quota ?? { percentUsed: 0, percentRemaining: 100 }),
-          fetchedAt: Date.now(),
+          ...(account.quota ?? { percentUsed: 0, percentRemaining: 100, fetchedAt: 0 }),
           error: result.error || '刷新失败',
         },
   });
@@ -2253,8 +2252,7 @@ app.post('/api/muse-cloud/quota/refresh', async (c) => {
         quota: result.ok && result.quota
           ? result.quota
           : {
-              ...(account.quota ?? { percentUsed: 0, percentRemaining: 100 }),
-              fetchedAt: Date.now(),
+              ...(account.quota ?? { percentUsed: 0, percentRemaining: 100, fetchedAt: 0 }),
               error: result.error || '刷新失败',
             },
       });

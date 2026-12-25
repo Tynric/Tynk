@@ -430,8 +430,7 @@ async function getMuseCloudQuotas(force: boolean): Promise<Record<string, LiveCl
         force ||
         !acc.quota ||
         Boolean(acc.quota.error) ||
-        now - acc.quota.fetchedAt > MUSE_CLOUD_QUOTA_TTL_MS ||
-        (acc.quota.topupRemainingTokens === undefined && acc.quota.topupRowValueLabel === undefined);
+        now - acc.quota.fetchedAt > MUSE_CLOUD_QUOTA_TTL_MS;
       let quota = acc.quota;
       if (stale) {
         const res = await fetchMuseCloudQuota(acc).catch((err) => ({

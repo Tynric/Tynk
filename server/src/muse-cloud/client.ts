@@ -1754,8 +1754,17 @@ export interface MuseQuotaFetchResult {
   error?: string;
 }
 
-const DEFAULT_SUBSCRIPTION_ACTION_ID = '40b8543b16fd341fb0eabb78dda06647b09e0e8472';
+const DEFAULT_SUBSCRIPTION_ACTION_ID = '40c985ea28ddf1a46e03882544f090568fddef8571';
 const cachedSubscriptionActionIds = new Map<string, string>();
+const inFlightSubscriptionActionDiscovery = new Map<string, Promise<string>>();
+
+function isStaleServerActionResponse(status: number, text: string): boolean {
+  if (status === 404 || status === 409) return true;
+  if (status >= 400 && status !== 401 && status !== 403 && status !== 429) {
+    return /server action|action unavailable|action not found|invalid action/i.test(text);
+  }
+  return false;
+}
 
 function extractChunkPaths(text: string): string[] {
   const normalized = text.replace(/\\\//g, '/');
@@ -1806,54 +1815,68 @@ async function discoverSubscriptionActionId(
   signal?: AbortSignal,
 ): Promise<string> {
   const base = origin.replace(/\/+$/, '');
-  const pageRes = await controlFetch<Record<string, unknown>>(base, 'GET', '/', cookieHeader, undefined, signal);
-  if (pageRes.status < 200 || pageRes.status >= 300) {
-    throw new Error(`无法读取 Muse 页面以定位额度接口（HTTP ${pageRes.status}）`);
-  }
-  const directInHtml = extractFetchSubscriptionActionId(pageRes.rawText);
-  if (directInHtml) {
-    cachedSubscriptionActionIds.set(base, directInHtml);
-    return directInHtml;
-  }
+  const existing = inFlightSubscriptionActionDiscovery.get(base);
+  if (existing) return existing;
 
-  const visited = new Set<string>();
-  const queue = extractChunkPaths(pageRes.rawText);
-  const secondary: string[] = [];
+  const task = (async (): Promise<string> => {
+    const pageRes = await controlFetch<Record<string, unknown>>(base, 'GET', '/', cookieHeader, undefined, signal);
+    if (pageRes.status < 200 || pageRes.status >= 300) {
+      throw new Error(`无法读取 Muse 页面以定位额度接口（HTTP ${pageRes.status}）`);
+    }
+    const directInHtml = extractFetchSubscriptionActionId(pageRes.rawText);
+    if (directInHtml) {
+      cachedSubscriptionActionIds.set(base, directInHtml);
+      return directInHtml;
+    }
 
-  const scanBatch = async (paths: string[], collectMore: boolean): Promise<string | null> => {
-    const batchSize = 16;
-    for (let i = 0; i < paths.length; i += batchSize) {
-      const batch = paths.slice(i, i + batchSize).filter((p) => !visited.has(p));
-      for (const p of batch) visited.add(p);
-      if (batch.length === 0) continue;
-      const texts = await Promise.all(batch.map((p) => fetchChunkText(`${base}${p}`, signal)));
-      for (const text of texts) {
-        if (!text) continue;
-        const id = extractFetchSubscriptionActionId(text);
-        if (id) return id;
-        if (collectMore) {
-          for (const nextPath of extractChunkPaths(text)) {
-            if (!visited.has(nextPath)) secondary.push(nextPath);
+    const visited = new Set<string>();
+    const queue = extractChunkPaths(pageRes.rawText);
+    const secondary: string[] = [];
+
+    const scanBatch = async (paths: string[], collectMore: boolean): Promise<string | null> => {
+      const batchSize = 16;
+      for (let i = 0; i < paths.length; i += batchSize) {
+        const batch = paths.slice(i, i + batchSize).filter((p) => !visited.has(p));
+        for (const p of batch) visited.add(p);
+        if (batch.length === 0) continue;
+        const texts = await Promise.all(batch.map((p) => fetchChunkText(`${base}${p}`, signal)));
+        for (const text of texts) {
+          if (!text) continue;
+          const id = extractFetchSubscriptionActionId(text);
+          if (id) return id;
+          if (collectMore) {
+            for (const nextPath of extractChunkPaths(text)) {
+              if (!visited.has(nextPath)) secondary.push(nextPath);
+            }
           }
         }
       }
-    }
-    return null;
-  };
+      return null;
+    };
 
-  const found1 = await scanBatch(queue, true);
-  if (found1) {
-    cachedSubscriptionActionIds.set(base, found1);
-    return found1;
-  }
-  if (secondary.length > 0) {
-    const found2 = await scanBatch(Array.from(new Set(secondary)), false);
-    if (found2) {
-      cachedSubscriptionActionIds.set(base, found2);
-      return found2;
+    const found1 = await scanBatch(queue, true);
+    if (found1) {
+      cachedSubscriptionActionIds.set(base, found1);
+      return found1;
+    }
+    if (secondary.length > 0) {
+      const found2 = await scanBatch(Array.from(new Set(secondary)), false);
+      if (found2) {
+        cachedSubscriptionActionIds.set(base, found2);
+        return found2;
+      }
+    }
+    throw new Error('未能在 Muse 前端脚本中找到 fetchSubscriptionAction，请稍后重试');
+  })();
+
+  inFlightSubscriptionActionDiscovery.set(base, task);
+  try {
+    return await task;
+  } finally {
+    if (inFlightSubscriptionActionDiscovery.get(base) === task) {
+      inFlightSubscriptionActionDiscovery.delete(base);
     }
   }
-  throw new Error('未能在 Muse 前端脚本中找到 fetchSubscriptionAction，请稍后重试');
 }
 
 function parseSubscriptionRscResponse(rawText: string): MuseQuotaInfo {
@@ -1990,9 +2013,11 @@ export async function fetchMuseCloudQuota(
     let actionId = cachedSubscriptionActionIds.get(base) || DEFAULT_SUBSCRIPTION_ACTION_ID;
     let res = await invoke(actionId);
 
-    // Auto-rediscover once if muse.ai redeployed and rotated the Server Action ID
-    if (res.status === 404) {
-      cachedSubscriptionActionIds.delete(base);
+    // Auto-rediscover once if muse.ai redeployed and rotated the Server Action ID (Next.js returns 404 or 409)
+    if (isStaleServerActionResponse(res.status, res.text)) {
+      if (cachedSubscriptionActionIds.get(base) === actionId) {
+        cachedSubscriptionActionIds.delete(base);
+      }
       actionId = await discoverSubscriptionActionId(base, account.cookieHeader, opts?.signal);
       res = await invoke(actionId);
     } else if (res.status >= 200 && res.status < 300) {

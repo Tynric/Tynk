@@ -159,7 +159,9 @@ export function MuseCloudDirectCard() {
     void fetchAccounts().then((list) => {
       if (autoRefreshedRef.current) return;
       const needsRefresh = list.some(
-        (a) => a.enabled && (!a.quota || Date.now() - a.quota.fetchedAt > 5 * 60 * 1000),
+        (a) =>
+          a.enabled &&
+          (!a.quota || Boolean(a.quota.error) || Date.now() - a.quota.fetchedAt > 5 * 60 * 1000),
       );
       if (needsRefresh) {
         autoRefreshedRef.current = true;
