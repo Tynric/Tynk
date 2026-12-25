@@ -1,6 +1,6 @@
 {
   "name": "ai-roundtable-mcp-hub",
-  "version": "2.6.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Zero-API Multi-Agent Collaboration Platform powered by MCP + Web Roundtable Workspace",
   "workspaces": [

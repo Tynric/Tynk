@@ -33,8 +33,8 @@ if (process.platform !== 'darwin') {
 
 const ROOT = resolve(import.meta.dirname, '..');
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-const VERSION = process.env.TYNK_VERSION || PKG.version || '2.6.0';
-const BUILD_NUM = process.env.TYNK_BUILD || '26000';
+const VERSION = process.env.TYNK_VERSION || PKG.version || '1.0.0';
+const BUILD_NUM = process.env.TYNK_BUILD || '10000';
 const ARCH = process.arch;
 const RELEASE_DIR = join(ROOT, 'release', 'mac');
 const DMG_NAME = `Tynk-${VERSION}-mac-${ARCH}.dmg`;

@@ -14,8 +14,8 @@ cat > "$target/Info.plist" <<EOF
   <key>CFBundleIdentifier</key><string>com.roundtable.launcher</string>
   <key>CFBundleName</key><string>Tynk</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>${TYNK_VERSION:-2.6.0}</string>
-  <key>CFBundleVersion</key><string>${TYNK_BUILD:-26000}</string>
+  <key>CFBundleShortVersionString</key><string>${TYNK_VERSION:-1.0.0}</string>
+  <key>CFBundleVersion</key><string>${TYNK_BUILD:-10000}</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
 </dict>

@@ -3,8 +3,8 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_NAME="Tynk"
-APP_VERSION="${TYNK_VERSION:-2.6.0}"
-if ! [[ "${TYNK_BUILD:-26000}" =~ ^[1-9][0-9]*$ ]]; then
+APP_VERSION="${TYNK_VERSION:-1.0.0}"
+if ! [[ "${TYNK_BUILD:-10000}" =~ ^[1-9][0-9]*$ ]]; then
   echo 'Invalid TYNK_BUILD / 构建号无效' >&2
   exit 1
 fi
@@ -94,7 +94,7 @@ cat > "$CONTENTS_DIR/Info.plist" <<EOF
   <key>CFBundleShortVersionString</key>
   <string>${APP_VERSION}</string>
   <key>CFBundleVersion</key>
-  <string>${TYNK_BUILD:-26000}</string>
+  <string>${TYNK_BUILD:-10000}</string>
   <key>LSMinimumSystemVersion</key>
   <string>13.0</string>
   <key>NSHighResolutionCapable</key>

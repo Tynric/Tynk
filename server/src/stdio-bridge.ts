@@ -45,7 +45,7 @@ const CLIENT_TYPES = [
 
 const server = new McpServer({
   name: 'ai-roundtable-hub-stdio',
-  version: '2.6.0',
+  version: '1.0.0',
 });
 
 server.tool(

@@ -20,7 +20,7 @@
 
 ## Install on macOS
 
-1. 前往 [Releases](https://github.com/Tynric/Tynk/releases/latest) 下载 `Tynk-2.6.0-mac-arm64.dmg`。
+1. 前往 [Releases](https://github.com/Tynric/Tynk/releases/latest) 下载 `Tynk-1.0.0-mac-arm64.dmg`。
 2. 打开 `.dmg`，将 `Tynk.app` 拖入 **Applications（应用程序）**。
 3. 首次打开（当前版本为 ad-hoc 签名）：在应用程序中**右键点击 `Tynk.app` → 打开 → 仍要打开**，或在终端执行：
    ```bash

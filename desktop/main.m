@@ -252,7 +252,7 @@
         env[@"TYNK_LISTEN"] = @"127.0.0.1";
         env[@"TYNK_DATA_DIR"] = dataDir;
         env[@"TYNK_KEEP_RUNNING"] = self.keepRunningOnQuit ? @"1" : @"0";
-        NSString *buildVer = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"26000";
+        NSString *buildVer = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"10000";
         env[@"TYNK_RELEASE_BUILD"] = buildVer;
         NSString *museLoginBin = [self embeddedMuseLoginPath];
         if ([fs isExecutableFileAtPath:museLoginBin]) {
@@ -400,7 +400,7 @@
     WKUserContentController *ucc = config.userContentController;
     [ucc addScriptMessageHandler:self name:@"windowControl"];
     [ucc addScriptMessageHandler:self name:@"tynk"];
-    NSString *version = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"2.6.0";
+    NSString *version = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"1.0.0";
     NSString *desktopFlagJS = [NSString stringWithFormat:
         @"window.__TYNK_DESKTOP__ = true;"
          "window.__TYNK_PLATFORM__ = 'darwin';"
